@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Maaf ya Sayang</title>
+  <style>
+    body {
+      background-color: #ffd6e7;
+      font-family: "Comic Sans MS", cursive;
+      text-align: center;
+      padding: 50px;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .snoopy {
+      font-size: 50px;
+    }
+
+    h1 {
+      color: #ff4d88;
+    }
+
+    p {
+      color: #444;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .quote {
+      margin-top: 20px;
+      font-style: italic;
+      color: #888;
+    }
+
+    /* ❤️ Animasi hati jatuh */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+      color: #ff4d88;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="snoopy">❤️</div>
+    <h1>permohonan maaf virky</h1>
+
+    <p>
+      sayang minta maaf ka nah, ku tau ji perminta maafanku yang ini tidak cukup untuk kau 
+      tapi mohon kaa maafkan ka ehh, kutau ji salah perbuatan ku kemarin tapi plss maafkan kaaa
+    </p>
+
+    <p class="quote">
+      "jangan lah kau tinggalkan diriku, takkan mampu menghadapi semua, hanya bersama mu ku akan bisa"
+    </p>
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+      heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
